@@ -1,0 +1,15 @@
+[Unit]
+Description=Radio Agent FastAPI Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/radio-agent/server
+EnvironmentFile=/var/www/radio-agent/server/.env
+ExecStart=/var/www/radio-agent/server/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
